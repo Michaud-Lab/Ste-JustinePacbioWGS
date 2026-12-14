@@ -84,9 +84,9 @@ if __name__ == "__main__":
 
 		print(f"Given name:{given_name}")
 		#Special case for Decodeur and Care for rare (C4R) samples
-		if given_name[0:3] == "HSJ" or given_name[0:3] == "C4R":
+		if given_name.upper()[0:3] == "HSJ" or given_name.upper()[0:3] == "C4R":
 			family_name = given_name[:-3]
-			if given_name[-2:] == "03" or given_name[-2:] == "04":
+			if given_name[-2:] == "03" :
 				role = "proband"
 				gender = ""
 				affected = True
@@ -98,13 +98,17 @@ if __name__ == "__main__":
 				role = f"father of {family_name}-03"
 				gender = "Male"
 				affected = False
+			elif given_name[-2:] == "04" or given_name[-2:] == "05":
+				role = "sibling"
+				gender = ""
+				affected = True
 			else:
-				print(f"Decodeur/C4R name didn't end with 01,02,03 or 04? Received:{given_name[-2:]}")
+				print(f"Decodeur/C4R name didn't end with 01,02,03, 04 or 05? Received:{given_name[-2:]}")
 				sys.exit()
 
-			if given_name[0:3] == "HSJ":
+			if given_name.upper()[0:3] == "HSJ":
 				study = "Decodeur"
-			elif given_name[0:3] == "C4R":
+			elif given_name.upper()[0:3] == "C4R":
 				study = "C4R"
 			status = {"Status":study, "Role":role, "Gender":gender, "Affected": affected}
 			

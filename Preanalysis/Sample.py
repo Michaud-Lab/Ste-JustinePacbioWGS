@@ -149,7 +149,7 @@ class Sample:
 		Returns: Str (name) or error
 		"""
 		xml = Path(self.xml_path)
-		root = ET.parse(self.xml).getroot()
+		root = ET.parse(xml).getroot()
 		raw_name = root.get("Name", "")
 		reg = re.search(r"\(([^)]*)\)", raw_name)
 		given_name = reg.group(1) if reg else ""
