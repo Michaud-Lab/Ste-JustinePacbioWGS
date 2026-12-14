@@ -11,6 +11,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 ## 2026-10-28: Refactor-GetSamples_altJasmine
 
 - Changed the way Samples objects work. Now, the xml file to use is guessed from the ones found in the pb_format folder. Generally, if the main bam has been processed by jasmine or lima, it will produce a new xml pointing to the new bam files. If such a xml exists, use it and the associated bams. Also brings some changes to jasmine related scripts to keep track of all running samples. 
+- `Preanalysis/getSamples.py` now handles multiplexed wells (more than one barcode in a well). Each extra barcode is moved to a new `{well}_{barcode}` folder (ie `1_C01_bc1003`), with copies of `statistics/` and `metadata/`, and its own `fail_reads/`, `hifi_reads/` and `pb_formats/` holding the files of that barcode. The new folder is then treated as a different sample in a different well. Note: this moves files in the run folder.
 
 ## 2026-10-02: Feat-Lima_remultiplex
 

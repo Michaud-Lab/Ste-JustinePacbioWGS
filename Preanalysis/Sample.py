@@ -152,7 +152,7 @@ class Sample:
 		root = ET.parse(xml).getroot()
 		raw_name = root.get("Name", "")
 		reg = re.search(r"\(([^)]*)\)", raw_name)
-		given_name = reg.group(1) if reg else ""
+		given_name = reg.group(1) if reg else raw_name
 		return given_name
 
 	def find_barcode(self):
@@ -162,6 +162,7 @@ class Sample:
 		"""
 		xml = Path(self.xml_path)
 		root = ET.parse(xml).getroot()
+		barcode = None
 		for el in root.iter():
 			if el.tag.endswith("}DNABarcode"):
 				barcode = el.get("Name", "").split("--")[0]
