@@ -43,6 +43,12 @@ The getSamples.py and samplesheet scripts can also be called manually on Fir if 
     python3 Preanalysis/getSamples.py -r <run_id> [-l sample_list] [-c config]
     ```
   - *Goal*: Retrieves sample metadata from Emedgene for all wells of a given run and appends them to the sample list. This is the precursor to all samplesheet-writing scripts — samples must appear in the list before a samplesheet can be generated for them.
+  - *XML selection*: For each well, the hifi_reads `consensusreadset.xml` to use is picked from `pb_formats/` (or from lima's `pb_formats/bc*/` subfolders when the well was re-demultiplexed). By priority: re-demultiplexed + jasmine, jasmine, re-demultiplexed, the sequencer's barcoded XML, then the barcode-less XML. BAM paths, barcode and sample name are then read from that XML.
+  - *Multiplexed wells*: If a well holds more than one barcode (ie `bc1001` and `bc1003`), it is split before XML selection. The first barcode (sorted) stays in the original well folder. Each extra barcode gets its own `{well}_{barcode}` folder (ie `1_C01_bc1003`) next to it:
+    - `statistics/` and `metadata/` are copied from the original well;
+    - `fail_reads/`, `hifi_reads/` and `pb_formats/` are created, and every file or lima subfolder of the original ones whose name holds the barcode (XMLs, BAMs, `.pbi`, `bc1003--bc1003/`...) is **moved** there.
+
+    The new folder is then treated as a separate sample in its own well (its `Well` column in the sample list is `1_C01_bc1003`). Unassigned and barcode-less files stay in the original well. Re-running the script on an already-split run changes nothing; if a file to move already exists in the destination, the script exits instead of overwriting it.
   - *Outputs*: Prints sample information (name, gender, family status, HPO terms) to stdout and appends one row per sample to the sample list file (default: `mySampleList.txt`).
 
 ---
