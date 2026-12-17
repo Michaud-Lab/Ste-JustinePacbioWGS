@@ -8,6 +8,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
  
 ## [Unreleased]
 
+## 2026-12-17: Important safety update to Globus
+- Series of update to the requirements.txt file. The most important is the update to globus CLI, based on a security warning issued for Globus CLI v3.30.1 to v3.44.0. New version v3.45.0 fixes this. Note that other tools have been updated as well.
+
 ## 2026-10-28: Refactor-GetSamples_altJasmine
 
 - Changed the way Samples objects work. Now, the xml file to use is guessed from the ones found in the pb_format folder. Generally, if the main bam has been processed by jasmine or lima, it will produce a new xml pointing to the new bam files. If such a xml exists, use it and the associated bams. Also brings some changes to jasmine related scripts to keep track of all running samples. 
